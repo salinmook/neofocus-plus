@@ -13,29 +13,27 @@ Level.destroy_all
 puts "Creating Neofocus levels..."
 Level.create!(
     level_number: 1,
-    passing_hit: 10,
+    passing_hit: 12,
     time_limit: 50
 )
 
 Level.create!(
     level_number: 2,
-    passing_hit: 9,
+    passing_hit: 12,
     time_limit: 50
 )
 
 Level.create!(
     level_number: 3,
-    passing_hit: 9,
+    passing_hit: 10,
     time_limit: 50
 )
 
 puts "Finished! Created #{Level.count} levels"
 
 puts "Creating Admin User..."
-User.create!(
-    email: 'admin@neofocus.com',
-    password: 'password123',
-    first_name: 'Admin',
-    last_name: 'Neofocus'
-)
+User.find_or_create_by!(email: 'admin@neofocus.com') do |user|
+    user.password = 'password123'
+    user.name = 'Admin'
+end
 puts "Finished! Seed data is ready."
