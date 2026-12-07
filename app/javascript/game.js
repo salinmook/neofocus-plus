@@ -134,7 +134,7 @@ function renderNewRound() {
 //check win condition
 function checkWinCondition() {
     const levelId = document.querySelector('.game-container').dataset.levelId;
-    const requireHits = (currentLevel === 1) ? 8 : 9;
+    const requireHits = parseInt(document.querySelector('.game-container').dataset.passingHit);
     const totalScore = hits * 50;
 
     fetch(`/levels/${levelId}/scores`, {
