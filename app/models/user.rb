@@ -14,37 +14,15 @@ class User < ApplicationRecord
   end
 
   def level_unlocked?(level)
-    case level.level_number
-    when 1
-      true
+    return true if level.level_number == 1
 
-    when 2
-      level1 = Level.find_by(level_number: 1)
-      return false unless level1
+    previous_level = Level.find_by(level_number: level.level_number - 1)
+    return false unless previous_level
 
-      high_score_for(level1) >= 400
-
-    when 3
-      level2 = Level.find_by(level_number: 2)
-      return false unless level2
-
-      high_score_for(level2) >= 450
-
-    else
-      false
-    end
+    level_trophy?(previous_level)
   end
 
   def level_trophy?(level)
-    case level.level_number
-    when 1
-      high_score_for(level) >= 400
-    when 2
-      high_score_for(level) >= 450
-    when 3
-      high_score_for(level) >= 450
-    else
-      false
-    end
+    high_score_for(level) >= level.passing_hit * 50
   end
 end
