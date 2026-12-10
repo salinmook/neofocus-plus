@@ -13,7 +13,7 @@ class PagesController < ApplicationController
   end
 
   def profile
-    @levels = Level.all
+    @levels = Level.order(:level_number)
     @user = current_user
     @total_score = @user.total_high_score
   end
