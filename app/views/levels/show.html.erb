@@ -1,10 +1,10 @@
 <div class="game-container"
     data-level-id="<%= @level.id %>"
     data-level-number="<%= @level.level_number %>"
-    data-passing-hit="<%= @level.passing_hit %>">
+    data-passing-hit="<%= @level.passing_hit %>"
+    data-time-limit="<%= @level.time_limit %>">
   <div id="timer-container">
       <div id="timer-bar"></div>
   </div>
   <div id="game-canvas"></div>
 </div>
-<%= javascript_include_tag "game" %>

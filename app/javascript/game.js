@@ -10,6 +10,7 @@ const shapeMap = {
     octagon: ['octagon-marine', 'octagon-grass']
 };
 let timer;
+let timeLimit = 50;
 let timeLeft = 50;
 let hits = 0;
 let currentLevel = 1;
@@ -45,7 +46,8 @@ function getRandomPosition(width, height, existing) {
 
 function startGame(level) {
     currentLevel = level;
-    timeLeft = 50;
+    timeLimit = parseInt(document.querySelector('.game-container').dataset.timeLimit);
+    timeLeft = timeLimit;
     hits = 0;
     clearInterval(timer);
     //reset timer bar
@@ -61,7 +63,7 @@ function updateTimer() {
 
     const timerBar = document.getElementById('timer-bar');
     if (timerBar) {
-      timerBar.style.width = (timeLeft / 50 * 100) + "%";
+      timerBar.style.width = (timeLeft / timeLimit * 100) + "%";
     }
     if(timeLeft <= 0) {
         clearInterval(timer);
