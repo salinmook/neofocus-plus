@@ -5,6 +5,10 @@ class LevelsController < ApplicationController
 
   def show
     @level = Level.find(params[:id])
+
+    unless current_user.level_unlocked?(@level)
+      redirect_to levels_path, alert: "This level is locked. Pass the previous level first."
+    end
   end
 
   def won
