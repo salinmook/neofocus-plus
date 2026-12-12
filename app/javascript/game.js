@@ -147,14 +147,29 @@ function checkWinCondition() {
         score: { hits: hits }
       })
     })
-    .then(response => response.json())
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Save failed: ${response.status}`);
+      }
+      return response.json();
+    })
     .then(() => {
       if(hits >= requireHits) {
-          window.location.href = `/levels/${levelId}/won`;
+        window.location.href = `/levels/${levelId}/won`;
       } else {
-          window.location.href = `/levels/${levelId}/lost`;
+        window.location.href = `/levels/${levelId}/lost`;
       }
-    });
+    }) 
+    .catch(error => {
+      console.error(error);
+      const canvas = document.getElementById('game-canvas');
+      canvas.innerHTML = `
+        <div class="save-error">
+          <p>Could not save your score.</p>
+          <button id="retry-save">Try again</button>
+        </div>`;
+        document.getElementById('retry-save').addEventListener('click', checkWinCondition);
+    })
 }
 function pauseTimer() {
   clearInterval(timer);
