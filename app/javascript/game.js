@@ -137,17 +137,14 @@ function renderNewRound() {
 function checkWinCondition() {
     const levelId = document.querySelector('.game-container').dataset.levelId;
     const requireHits = parseInt(document.querySelector('.game-container').dataset.passingHit);
-    const totalScore = hits * 50;
 
     fetch(`/levels/${levelId}/scores`, {
       method: 'POST',
-      headers: { 'Content-type': 'application/json' },
+      headers: { 'Content-type': 'application/json', 
+                 'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').content
+       },
       body: JSON.stringify({
-        score: {
-          level_id: levelId,
-          hits: hits,
-          score: totalScore
-        }
+        score: { hits: hits }
       })
     })
     .then(response => response.json())

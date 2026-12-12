@@ -1,5 +1,4 @@
 class ScoresController < ApplicationController
-skip_before_action :verify_authenticity_token, only: [:create]
 
     def create
         level = Level.find(params[:level_id])
