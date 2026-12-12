@@ -16,7 +16,7 @@ skip_before_action :verify_authenticity_token, only: [:create]
         if @score.save
             render json: { status: 'success', score: @score }, status: :created 
         else
-            render json: { status: 'error', message: @score.error.full_messages }, status: :unprocessable_entity
+            render json: { status: 'error', message: @score.errors.full_messages }, status: :unprocessable_entity
         end
     end
 
