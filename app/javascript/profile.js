@@ -14,6 +14,12 @@ document.addEventListener("turbo:load", () => {
             const itemWidth = items[0].offsetWidth;
             slider.style.transform = `translateX(-${index * itemWidth}px)`;
             console.log("CURRENT INDEX:", index);
+
+            const radio = items[index].querySelector('input[type="radio"]');
+            if (radio && !radio.checked) {
+               radio.checked = true;
+               radio.dispatchEvent(new Event('change', {bubbles: true }));
+            }
        };
        showSlide(index);
        window.nextSlide = function() {
