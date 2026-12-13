@@ -19,13 +19,14 @@ class PagesController < ApplicationController
   end
 
   def update_profile
-    success = current_user.update(profile_params)
-
-    Rails.logger.info("SUCCESS: #{success}")
-    Rails.logger.error(current_user.errors.full_messages) unless success
-
+   if current_user.update(profile_params)
     head :ok
+   else
+    render json: { errors: current_user.errors.full_messages }, status: :unprocessable_entity
+   end
   end
+
+  private
 
   def profile_params
     params.require(:user).permit(:name, :avatar)

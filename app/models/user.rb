@@ -4,6 +4,10 @@ class User < ApplicationRecord
 
   has_many :scores
 
+  AVATARS = (1..5).map { |i| "profile-avatar-#{i}" }
+  validates :name, length: { maximum: 20 }
+  validates :avatar, inclusion: { in: AVATARS }
+
   def high_score_for(level)
     return 0 unless level
     scores.where(level: level).maximum(:score) || 0
