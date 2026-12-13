@@ -15,7 +15,7 @@ class ScoresController < ApplicationController
         if @score.save
             render json: { status: 'success', score: @score }, status: :created 
         else
-            render json: { status: 'error', message: @score.errors.full_messages }, status: :unprocessable_entity
+            render json: { status: 'error', message: @score.errors.full_messages }, status: :unprocessable_content
         end
     end
 
