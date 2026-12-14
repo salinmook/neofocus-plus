@@ -1,0 +1,14 @@
+level_one:
+  level_number: 1
+  passing_hit: 12
+  time_limit: 50
+
+level_two:
+  level_number: 2
+  passing_hit: 12
+  time_limit: 50
+
+level_three:
+  level_number: 3
+  passing_hit: 10
+  time_limit: 50

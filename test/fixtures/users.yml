@@ -1,0 +1,5 @@
+player:
+  email: player@test.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, "password123") %>
+  name: Player 
+  avatar: profile-avatar-1
