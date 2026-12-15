@@ -2,7 +2,7 @@ class User < ApplicationRecord
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
 
-  has_many :scores
+  has_many :scores, dependent: :destroy
 
   AVATARS = (1..5).map { |i| "profile-avatar-#{i}" }
   validates :name, length: { maximum: 20 }
