@@ -11,7 +11,7 @@ puts "Finished! #{Level.count} levels ready"
 
 puts "Creating Admin user..."
 User.find_or_create_by!(email: "admin@neofocus.com") do |user|
-    user.password = ENV.fetch("ADMON_PASSWORD")
+    user.password = ENV.fetch("ADMIN_PASSWORD")
     user.name = "Admin"
 end
 puts "Finished! Seed data is ready."
