@@ -77,7 +77,7 @@ rails test
 ### Security
 
 - **Locked levels could be played** by typing their URL. They now redirect with a message.
-- Scores could be **fake** from the browser console (e.g. sending `score: 9999`).
+- Scores could be **faked** from the browser console (e.g. sending `score: 9999`).
   The server now calculates the score itself from `hits`, validates `hits`
   (integer, not negative, not more than one per second of the time limit)
   and refuses scores for locked levels.
