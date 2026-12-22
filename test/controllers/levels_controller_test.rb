@@ -7,13 +7,20 @@ class LevelsControllerTest < ActionDispatch::IntegrationTest
     sign_in users(:player)
   end
 
-  test "should get index" do
+  test "should get index" do 
     get levels_url
     assert_response :success
   end
 
-  test "should get show for level 1" do
-    get levels_url(levels(:level_one))
+  test "an unlocked level opens the game page" do
+    get level_url(levels(:level_one))
     assert_response :success
+    assert_select ".game-container"
+  end
+
+  test "a locked level redirects to the level list" do
+    get level_url(levels(:level_two))
+    assert_redirected_to levels_path
+    assert_equal "This level is locked. Pass the previous level first.", flash[:alert]
   end
 end
