@@ -73,6 +73,7 @@ rails test
 - **Deleting an account crashed** with a foreign key error when the user had scores. Scores are now deleted with the account.
 - **Running the seeds twice** deleted all scores and changed level ids. Seeds can now be run safely any number of times.
 - **The test suite did not run** (wrong route names, and minitest 6 is not compatible with Rails 7.1).
+- **Guests could not open the home page**: they were always sent to the login page.
 
 ### Security
 
