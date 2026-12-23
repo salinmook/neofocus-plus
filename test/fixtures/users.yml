@@ -3,3 +3,11 @@ player:
   encrypted_password: <%= Devise::Encryptor.digest(User, "password123") %>
   name: Player 
   avatar: profile-avatar-1
+
+other:
+  email: other@test.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, "password123") %>
+  name: Other
+  avatar: profile-avatar-2
+
+  
