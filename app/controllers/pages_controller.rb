@@ -21,7 +21,7 @@ class PagesController < ApplicationController
    if current_user.update(profile_params)
     head :ok
    else
-    render json: { errors: current_user.errors.full_messages }, status: :unprocessable_entity
+    render json: { errors: current_user.errors.full_messages }, status: :unprocessable_content
    end
   end
 
