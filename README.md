@@ -73,12 +73,13 @@ rails test
 - **Deleting an account crashed** with a foreign key error when the user had scores. Scores are now deleted with the account.
 - **Running the seeds twice** deleted all scores and changed level ids. Seeds can now be run safely any number of times.
 - **The test suite did not run** (wrong route names, and minitest 6 is not compatible with Rails 7.1).
-- **Guests could not open the home page**: they were always sent to the login page.
+- **Guests could not open the home page**: they were always sent to the login page. Found by writing a controller test first.
+- **The score on the won and lost pages had no space** ("600Points").
 
 ### Security
 
 - **Locked levels could be played** by typing their URL. They now redirect with a message.
-- Scores could be **faked** from the browser console (e.g. sending `score: 9999`).
+- **Scores could be faked** from the browser console (e.g. sending `score: 99999`).
   The server now calculates the score itself from `hits`, validates `hits`
   (integer, not negative, not more than one per second of the time limit)
   and refuses scores for locked levels.
@@ -101,17 +102,15 @@ rails test
   locked levels, requests without a CSRF token.
 - **Network tab checks** to see whether a request was really sent 
   (this is how the avatar arrow bug was found).
-- **Automated tests** with Minitest and fixtures (`rails test`), now running again.
+- **Automated tests** with Minitest and fixtures (`rails test`): 25 tests for models (unlock rules with boundary values 599 vs 600, score validation) and controllers (login redirects, locked levels, score API, anti-cheat, profile update).
+- **Checking that each test can fail**: for every test I broke the app code on purpose (e.g. `>=` changed to `>`) and made sure the test turned red, then restored the code.
 
 ## Next steps
 
-- More automated tests: models (level unlock rules, score validation) and controllers 
-  (locked levels, score API)
-- System tests with Capybara
+- System tests with Capybara (real browser: sign up, play a level, avatar arrow)
 - Responsive layout for real phones (the phone frame overflows small screens)
 - Fix shapes that sometimes overlap or are cut off at the bottom of the game area
 - A visible **Log out** button and a link to account settings
-- Small UI fixes (e.g. missing space in the "0Points")
 - Penalty for wrong clicks
 - Email delivery for password reset
 - More levels, then a new game
