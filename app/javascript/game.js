@@ -119,10 +119,13 @@ function renderNewRound() {
                                                 cross.innerText = 'X';
                                                 cross.style.cssText =
                                                 `position:absolute;
-                                                font-size:16px;
-                                                color:red;
-                                                top:0;
-                                                left:0;
+                                                top:50%;
+                                                left:50%;
+                                                transform:translate(-50%, -50%);
+                                                font-size:24px;
+                                                font-weight:bold;
+                                                color:white;
+                                                text-shadow:0 0 3px black;
                                                 pointer-events:none;`;
                                                 div.appendChild(cross);
 
