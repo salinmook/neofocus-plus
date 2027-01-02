@@ -75,6 +75,7 @@ rails test
 - **The test suite did not run** (wrong route names, and minitest 6 is not compatible with Rails 7.1).
 - **Guests could not open the home page**: they were always sent to the login page. Found by writing a controller test first.
 - **The score on the won and lost pages had no space** ("600Points").
+- **The wrong-click mark was hidden on some shapes** (star, octagon): it was placed in the corner, which the shape's `clip-path` cut off. Found by Manual testing.
 
 ### Security
 
